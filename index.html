@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexRate — Real-Time Currency Converter</title>
+  <meta name="description" content="NexRate: Real-time global currency converter with live exchange rates for 170+ currencies worldwide. Fast, accurate, and beautifully designed." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Background particles -->
+  <div class="bg-particles" id="bgParticles"></div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M10 16h12M16 10v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M11 12c1.5-2 4-3 5-3s3.5 1 5 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M11 20c1.5 2 4 3 5 3s3.5-1 5-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">NexRate</span>
+          <span class="brand-tagline">Live Currency Exchange</span>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="rate-status" id="rateStatus">
+          <div class="status-dot" id="statusDot"></div>
+          <span id="statusText">Connecting...</span>
+        </div>
+
+        <div class="theme-switcher" id="themeSwitcher">
+          <button class="theme-btn active" data-theme="obsidian" title="Obsidian" id="themeObsidian">
+            <span class="theme-swatch"></span>
+          </button>
+          <button class="theme-btn" data-theme="midnight" title="Midnight Blue" id="themeMidnight">
+            <span class="theme-swatch"></span>
+          </button>
+          <button class="theme-btn" data-theme="emerald" title="Emerald Dark" id="themeEmerald">
+            <span class="theme-swatch"></span>
+          </button>
+          <button class="theme-btn" data-theme="crimson" title="Crimson Dark" id="themeCrimson">
+            <span class="theme-swatch"></span>
+          </button>
+          <button class="theme-btn" data-theme="violet" title="Violet Dark" id="themeViolet">
+            <span class="theme-swatch"></span>
+          </button>
+        </div>
+
+
+      </div>
+    </div>
+  </header>
+
+  <!-- Main App -->
+  <main class="app-main">
+
+    <!-- Converter Card -->
+    <section class="converter-section">
+      <div class="converter-card glass-card">
+        <div class="card-header">
+          <h1 class="card-title">Currency Converter</h1>
+          <button class="last-updated" id="lastUpdatedBtn" title="Refresh rates" aria-label="Refresh rates">
+            <svg class="refresh-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+            </svg>
+            <span id="lastUpdatedText">--</span>
+          </button>
+        </div>
+
+        <!-- From Currency -->
+        <div class="currency-group" id="fromGroup">
+          <label class="group-label">FROM</label>
+          <div class="currency-row">
+            <div class="currency-select-wrapper">
+              <button class="currency-selector" id="fromCurrencyBtn" aria-label="Select source currency">
+                <div class="currency-flag" id="fromFlag">🌐</div>
+                <div class="currency-info">
+                  <span class="currency-code" id="fromCode">USD</span>
+                  <span class="currency-name" id="fromName">US Dollar</span>
+                </div>
+                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+            </div>
+            <div class="amount-wrapper">
+              <input
+                type="number"
+                id="fromAmount"
+                class="amount-input"
+                value="1"
+                min="0"
+                step="any"
+                placeholder="0.00"
+                aria-label="Amount to convert"
+              />
+              <div class="input-glow"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Swap Button -->
+        <div class="swap-container">
+          <div class="swap-line"></div>
+          <button class="swap-btn" id="swapBtn" title="Swap currencies" aria-label="Swap currencies">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M7 16V4m0 0L3 8m4-4l4 4"/><path d="M17 8v12m0 0l4-4m-4 4l-4-4"/>
+            </svg>
+          </button>
+          <div class="swap-line"></div>
+        </div>
+
+        <!-- To Currency -->
+        <div class="currency-group" id="toGroup">
+          <label class="group-label">TO</label>
+          <div class="currency-row">
+            <div class="currency-select-wrapper">
+              <button class="currency-selector" id="toCurrencyBtn" aria-label="Select target currency">
+                <div class="currency-flag" id="toFlag">🌐</div>
+                <div class="currency-info">
+                  <span class="currency-code" id="toCode">EUR</span>
+                  <span class="currency-name" id="toName">Euro</span>
+                </div>
+                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+            </div>
+            <div class="amount-wrapper">
+              <input
+                type="number"
+                id="toAmount"
+                class="amount-input result-input"
+                readonly
+                placeholder="0.00"
+                aria-label="Converted amount"
+              />
+              <div class="input-glow"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rate Display -->
+        <div class="rate-display" id="rateDisplay">
+          <div class="rate-info">
+            <span class="rate-label">Exchange Rate</span>
+            <span class="rate-value" id="rateValue">-- = --</span>
+          </div>
+          <div class="rate-change" id="rateChange">
+            <span id="rateChangeText">Loading...</span>
+          </div>
+        </div>
+
+        <!-- Convert Button -->
+        <button class="convert-btn" id="convertBtn">
+          <span class="btn-text">Convert</span>
+          <div class="btn-ripple"></div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="stats-section">
+      <div class="stat-card glass-card" id="statMarketOpen">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Market Status</span>
+          <span class="stat-value" id="marketStatus">Active</span>
+        </div>
+      </div>
+      <div class="stat-card glass-card">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Currencies Tracked</span>
+          <span class="stat-value" id="currencyCount">170+</span>
+        </div>
+      </div>
+      <div class="stat-card glass-card">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+          </svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Update Frequency</span>
+          <span class="stat-value">Live · 60s</span>
+        </div>
+      </div>
+      <div class="stat-card glass-card">
+        <div class="stat-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Data Source</span>
+          <span class="stat-value">ExchangeRate-API</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Pairs -->
+    <section class="popular-section">
+      <div class="section-header">
+        <h2 class="section-title">Popular Pairs</h2>
+        <span class="section-subtitle">Live rates · Updated in real-time</span>
+      </div>
+      <div class="popular-grid" id="popularGrid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- All Rates Table -->
+    <section class="rates-section">
+      <div class="section-header">
+        <h2 class="section-title">All Exchange Rates</h2>
+        <div class="rates-controls">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="ratesSearch" class="search-input" placeholder="Search currency..." aria-label="Search currencies" />
+          </div>
+          <select class="base-select" id="baseSelect" aria-label="Select base currency">
+            <!-- Populated by JS -->
+          </select>
+        </div>
+      </div>
+      <div class="rates-table-wrapper">
+        <table class="rates-table" id="ratesTable" aria-label="Currency exchange rates table">
+          <thead>
+            <tr>
+              <th>Flag</th>
+              <th class="sortable" data-sort="code" id="sortCode">Currency <span class="sort-icon">↕</span></th>
+              <th class="sortable" data-sort="name" id="sortName">Name <span class="sort-icon">↕</span></th>
+              <th class="sortable" data-sort="rate" id="sortRate">Rate <span class="sort-icon">↕</span></th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="ratesTableBody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Currency Picker Modal -->
+  <div class="modal-overlay" id="currencyModal" role="dialog" aria-modal="true" aria-label="Select Currency">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Select Currency</h3>
+        <button class="modal-close" id="modalClose" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-search-wrapper">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" id="modalSearch" class="modal-search" placeholder="Search by name or code..." aria-label="Search currencies in modal" />
+      </div>
+      <div class="modal-categories">
+        <button class="category-btn active" data-cat="all" id="catAll">All</button>
+        <button class="category-btn" data-cat="popular" id="catPopular">Popular</button>
+        <button class="category-btn" data-cat="americas" id="catAmericas">Americas</button>
+        <button class="category-btn" data-cat="europe" id="catEurope">Europe</button>
+        <button class="category-btn" data-cat="asia" id="catAsia">Asia</button>
+        <button class="category-btn" data-cat="africa" id="catAfrica">Africa</button>
+        <button class="category-btn" data-cat="oceania" id="catOceania">Oceania</button>
+      </div>
+      <div class="modal-list" id="modalList" role="listbox">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="alert" aria-live="polite">
+    <div class="toast-icon" id="toastIcon"></div>
+    <span id="toastMessage"></span>
+  </div>
+
+  <script src="currencies.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
